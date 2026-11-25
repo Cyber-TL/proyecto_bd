@@ -5,8 +5,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mi Tienda — Gestión de Productos</title>
-
-  <!-- Fuente moderna -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -16,32 +14,59 @@
 </head>
 
 <body>
-  <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
   <header class="navbar">
     <div class="contenedor nav-contenido">
       <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
       <nav class="nav-links">
-        <a href="index.html">Inicio</a>
+        <a href="index.html" class="activo">Inicio</a>
         <a href="#productos">Productos</a>
         <a href="contacto.html">Contacto</a>
       </nav>
     </div>
   </header>
-
-  <!-- ===== CONTENIDO PRINCIPAL ===== -->
   <main class="contenedor" id="inicio">
+    <!-- APARTADO VISUAL DE INICIO -->
+    <section class="hero-inicio" aria-label="Bienvenida al sistema">
+      <div class="hero-texto">
+        <span class="badge-inicio">Panel principal · Mi Tienda</span>
+        <h1>Bienvenido a <strong>Mi Tienda</strong></h1>
+        <p>
+          Administra tu catálogo, controla el stock disponible y atiende consultas de clientes
+          desde un solo lugar conectado a tu API y base de datos.
+        </p>
+        <div class="hero-acciones">
+          <a href="#productos" class="btn btn-guardar">Ver productos</a>
+          <a href="#registro" class="btn btn-secundario">Registrar producto</a>
+          <a href="contacto.html" class="btn btn-secundario">Ir a contacto</a>
+        </div>
+      </div>
+
+      <div class="resumen-inicio" id="resumenInicio">
+        <div class="stat-card">
+          <span class="stat-label">Productos registrados</span>
+          <strong class="stat-valor" id="statTotalProductos">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Stock total</span>
+          <strong class="stat-valor" id="statStockTotal">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Valor inventario</span>
+          <strong class="stat-valor" id="statValorInventario">$0</strong>
+        </div>
+      </div>
+    </section>
+
     <div class="encabezado-principal">
-      <h1>Sistema de Gestión de Productos</h1>
+      <h2>Gestión de Productos</h2>
       <p>Panel de control conectado a MySQL y Express</p>
     </div>
 
     <div class="panel-tienda">
-      <!-- SECCIÓN 1: Formulario de Registro -->
       <section class="tarjeta" id="registro">
         <h2 id="tituloFormulario">Registrar Producto</h2>
 
         <form id="formularioProducto">
-          <!-- Campo oculto para almacenar el ID en caso de edición -->
           <input type="hidden" id="productoId" value="" />
 
           <div class="campo">
@@ -65,18 +90,14 @@
           </div>
         </form>
       </section>
-
-      <!-- SECCIÓN 2: Lista de Productos -->
       <section class="tarjeta" id="productos">
         <h2>Lista de Productos</h2>
         <div id="listaProductos" class="lista-productos">
-          <!-- Los productos se cargan desde app.js -->
         </div>
       </section>
     </div>
   </main>
 
-  <!-- ===== PIE DE PÁGINA (FOOTER) ===== -->
   <footer class="footer">
     <div class="contenedor footer-contenido">
       <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>

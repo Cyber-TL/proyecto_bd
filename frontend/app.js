@@ -6,6 +6,25 @@ function escaparHTML(texto) {
   return div.innerHTML;
 }
 
+function actualizarResumenInicio(productos) {
+  const totalEl = document.getElementById("statTotalProductos");
+  const stockEl = document.getElementById("statStockTotal");
+  const valorEl = document.getElementById("statValorInventario");
+
+  if (!totalEl || !stockEl || !valorEl) return;
+
+  const totalProductos = productos.length;
+  const stockTotal = productos.reduce((acc, p) => acc + (Number(p.stock) || 0), 0);
+  const valorInventario = productos.reduce(
+    (acc, p) => acc + (Number(p.precio) || 0) * (Number(p.stock) || 0),
+    0
+  );
+
+  totalEl.textContent = totalProductos;
+  stockEl.textContent = stockTotal;
+  valorEl.textContent = `$${valorInventario.toLocaleString("es-CO")}`;
+}
+
 const listaProductos = document.getElementById("listaProductos");
 const formulario = document.getElementById("formularioProducto");
 const productoId = document.getElementById("productoId");
@@ -23,6 +42,7 @@ async function cargarProductos() {
     const respuesta = await fetch(`${API_URL}/productos`);
     const productos = await respuesta.json();
 
+    actualizarResumenInicio(productos);
     listaProductos.innerHTML = "";
 
     if (productos.length === 0) {
@@ -36,12 +56,12 @@ async function cargarProductos() {
 
       elemento.innerHTML = `
         <div>
-          <h3>${producto.nombre}</h3>
+          <h3>${escaparHTML(producto.nombre)}</h3>
           <p class="producto-precio">Precio: $${producto.precio}</p>
           <p>Stock: ${producto.stock} unidades</p>
         </div>
         <div class="acciones">
-          <button class="btn-editar" onclick="cargarEnFormulario(${producto.id}, '${producto.nombre}', ${producto.precio}, ${producto.stock})">Editar</button>
+          <button class="btn-editar" onclick="cargarEnFormulario(${producto.id}, '${escaparHTML(producto.nombre)}', ${producto.precio}, ${producto.stock})">Editar</button>
           <button class="btn-eliminar" onclick="eliminarProducto(${producto.id})">Eliminar</button>
         </div>
       `;
@@ -130,7 +150,6 @@ const formContacto = document.getElementById("formularioContacto");
 const listaMensajes = document.getElementById("listaMensajes");
 const btnRefrescar = document.getElementById("btnRefrescar");
 
-// READ
 async function cargarMensajes() {
   if (!listaMensajes) return;
 
