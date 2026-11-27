@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Tienda — Gestión de Productos</title>
+  <title>Mi Tienda — Tienda y Panel de Gestión</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -16,28 +16,30 @@
 <body>
   <header class="navbar">
     <div class="contenedor nav-contenido">
-      <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
-      <nav class="nav-links">
+      <a href="index.html" class="logo">Mi<strong>Tienda</strong></a>
+      <nav class="nav-links" aria-label="Navegación principal">
         <a href="index.html" class="activo">Inicio</a>
-        <a href="#productos">Productos</a>
+        <a href="productos.html">Productos</a>
+        <a href="reseñas.html">Reseñas</a>
         <a href="contacto.html">Contacto</a>
       </nav>
     </div>
   </header>
+
   <main class="contenedor" id="inicio">
-    <!-- APARTADO VISUAL DE INICIO -->
+    <!-- HERO PRINCIPAL -->
     <section class="hero-inicio" aria-label="Bienvenida al sistema">
       <div class="hero-texto">
-        <span class="badge-inicio">Panel principal · Mi Tienda</span>
-        <h1>Bienvenido a <strong>Mi Tienda</strong></h1>
+        <span class="badge-inicio">Plataforma comercial · Mi Tienda</span>
+        <h1>Todo tu catálogo y control en <strong>Mi Tienda</strong></h1>
         <p>
-          Administra tu catálogo, controla el stock disponible y atiende consultas de clientes
-          desde un solo lugar conectado a tu API y base de datos.
+          Gestiona productos con imágenes en la nube, controla el stock y el valor de tu inventario
+          en tiempo real y mantente conectado con tus clientes desde una sola plataforma.
         </p>
         <div class="hero-acciones">
-          <a href="#productos" class="btn btn-guardar">Ver productos</a>
-          <a href="#registro" class="btn btn-secundario">Registrar producto</a>
-          <a href="contacto.html" class="btn btn-secundario">Ir a contacto</a>
+          <a href="productos.html" class="btn btn-guardar">Explorar catálogo</a>
+          <a href="productos.html#registro" class="btn btn-secundario">Nuevo producto</a>
+          <a href="contacto.html" class="btn btn-secundario">Soporte y contacto</a>
         </div>
       </div>
 
@@ -57,54 +59,108 @@
       </div>
     </section>
 
-    <div class="encabezado-principal">
-      <h2>Gestión de Productos</h2>
-      <p>Panel de control conectado a MySQL y Express</p>
-    </div>
-
-    <div class="panel-tienda">
-      <section class="tarjeta" id="registro">
-        <h2 id="tituloFormulario">Registrar Producto</h2>
-
-        <form id="formularioProducto">
-          <input type="hidden" id="productoId" value="" />
-
-          <div class="campo">
-            <label for="nombre">Nombre del producto:</label>
-            <input type="text" id="nombre" placeholder="Ej: Camiseta básica" required />
-          </div>
-
-          <div class="campo">
-            <label for="precio">Precio ($):</label>
-            <input type="number" id="precio" step="0.01" placeholder="Ej: 25000" required />
-          </div>
-
-          <div class="campo">
-            <label for="stock">Stock (cantidad):</label>
-            <input type="number" id="stock" placeholder="Ej: 10" required />
-          </div>
-
-          <div class="acciones-form">
-            <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar Producto</button>
-            <button type="button" id="btnCancelar" class="btn btn-cancelar" style="display: none;">Cancelar</button>
-          </div>
-        </form>
-      </section>
-      <section class="tarjeta" id="productos">
-        <h2>Lista de Productos</h2>
-        <div id="listaProductos" class="lista-productos">
+    <!-- CATEGORÍA 1: LÍNEAS DEL CATÁLOGO -->
+    <section class="seccion-bloque" aria-label="Categorías del catálogo">
+      <div class="cabecera-seccion">
+        <div>
+          <span class="etiqueta-seccion">Catálogo</span>
+          <h2>Categorías Destacadas</h2>
         </div>
-      </section>
-    </div>
+        <a href="productos.html" class="link-ver-todo">Ver inventario completo →</a>
+      </div>
+
+      <div class="grid-categorias">
+        <article class="tarjeta categoria-card">
+          <div class="categoria-top">
+            <span class="pill-categoria">Cuidado & Bienestar</span>
+            <span class="categoria-estado">Disponible</span>
+          </div>
+          <h3>Cosmética y Cuidado Personal</h3>
+          <p>
+            Sérums faciales, jabones artesanales y fórmulas naturales seleccionadas con control de
+            lote y existencias.
+          </p>
+          <a href="productos.html" class="btn btn-secundario enlace-modulo">Explorar línea</a>
+        </article>
+
+        <article class="tarjeta categoria-card">
+          <div class="categoria-top">
+            <span class="pill-categoria">Gourmet & Hogar</span>
+            <span class="categoria-estado">Alta rotación</span>
+          </div>
+          <h3>Café de Origen y Aromas</h3>
+          <p>
+            Café especial en grano o molido, velas aromáticas y artículos de decoración para el hogar.
+          </p>
+          <a href="productos.html" class="btn btn-secundario enlace-modulo">Explorar línea</a>
+        </article>
+
+        <article class="tarjeta categoria-card">
+          <div class="categoria-top">
+            <span class="pill-categoria">Arte & Diseño</span>
+            <span class="categoria-estado">Catálogo activo</span>
+          </div>
+          <h3>Papelería y Estudio Creativo</h3>
+          <p>
+            Sets de acuarela, libretas encuadernadas y piezas de diseño listas para despacho inmediato.
+          </p>
+          <a href="productos.html" class="btn btn-secundario enlace-modulo">Explorar línea</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CATEGORÍA 2: GESTIÓN Y OPERACIÓN COMERCIAL -->
+    <section class="seccion-bloque" aria-label="Módulos de gestión">
+      <div class="cabecera-seccion">
+        <div>
+          <span class="etiqueta-seccion">Operación</span>
+          <h2>Gestión Integral de la Tienda</h2>
+        </div>
+        <a href="contacto.html" class="link-ver-todo">Centro de mensajes →</a>
+      </div>
+
+      <div class="grid-operacion">
+        <article class="operacion-item">
+          <span class="operacion-numero">01</span>
+          <div>
+            <h3>Control de Stock en Tiempo Real</h3>
+            <p>
+              Actualiza precios, cantidades e imágenes en Cloudinary con sincronización directa en
+              MySQL.
+            </p>
+          </div>
+        </article>
+
+        <article class="operacion-item">
+          <span class="operacion-numero">02</span>
+          <div>
+            <h3>Reseñas y Reputación</h3>
+            <p>
+              Centraliza las valoraciones de tus compradores para respaldar la calidad de cada
+              producto.
+            </p>
+          </div>
+        </article>
+
+        <article class="operacion-item">
+          <span class="operacion-numero">03</span>
+          <div>
+            <h3>Atención Directa al Cliente</h3>
+            <p>
+              Gestiona consultas comerciales desde el buzón de contacto con seguimiento inmediato.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="contenedor footer-contenido">
-      <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
+      <p>© 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
     </div>
   </footer>
 
   <script src="app.js"></script>
+  <script src="inicio.js"></script>
 </body>
-
-</html>
