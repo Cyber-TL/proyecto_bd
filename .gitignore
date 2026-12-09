@@ -42,3 +42,7 @@ archivo.docx
 
 frontend/img/
 img/
+.env
+backend/.env
+node_modules/
+backend/node_modules/
