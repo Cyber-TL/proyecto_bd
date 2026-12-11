@@ -297,27 +297,49 @@ async function cargarMensajes() {
     }
 
     mensajes.forEach((msg) => {
-      const fecha = msg.fecha_registro
-        ? new Date(msg.fecha_registro).toLocaleString("es-ES", {
-            dateStyle: "short",
+      const correoMostrar = msg.correo || msg.email || "Sin correo registrado";
+      const fechaCruda = msg.fecha || msg.fecha_registro;
+      const fecha = fechaCruda
+        ? new Date(fechaCruda).toLocaleString("es-CO", {
+            dateStyle: "medium",
             timeStyle: "short",
           })
         : "Reciente";
+
+      const iniciales = (msg.nombre || "U")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((palabra) => palabra[0].toUpperCase())
+        .join("");
 
       const tarjeta = document.createElement("div");
       tarjeta.classList.add("tarjeta-mensaje");
 
       tarjeta.innerHTML = `
         <div class="mensaje-top">
-          <div class="mensaje-autor">
-            <strong>${msg.nombre}</strong>
-            <span class="mensaje-email">&lt;${msg.email}&gt;</span>
+          <div class="mensaje-identidad">
+            <div class="mensaje-avatar">${iniciales}</div>
+            <div class="mensaje-autor">
+              <strong>${msg.nombre}</strong>
+              <span class="mensaje-email">${correoMostrar}</span>
+            </div>
           </div>
-          <span class="mensaje-fecha"> ${fecha}</span>
+          <span class="mensaje-fecha">${fecha}</span>
         </div>
-        <div class="mensaje-asunto"> Asunto: ${msg.asunto}</div>
-        <div class="mensaje-cuerpo">${msg.mensaje}</div>
-        <button class="btn-eliminar-mensaje" onclick="eliminarMensaje(${msg.id})"> Eliminar</button>
+
+        <div class="mensaje-asunto">
+          <span class="etiqueta-asunto">Asunto</span>
+          <span>${msg.asunto}</span>
+        </div>
+
+        <p class="mensaje-cuerpo">${msg.mensaje}</p>
+
+        <div class="mensaje-footer">
+          <button type="button" class="btn-eliminar-mensaje" onclick="eliminarMensaje(${msg.id})">
+            Eliminar solicitud
+          </button>
+        </div>
       `;
 
       listaMensajes.appendChild(tarjeta);
