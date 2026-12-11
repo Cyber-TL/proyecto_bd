@@ -241,10 +241,20 @@ if (formContacto) {
   formContacto.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const nombre = document.getElementById("contactoNombre").value.trim();
-    const email = document.getElementById("contactoEmail").value.trim();
-    const asunto = document.getElementById("contactoAsunto").value.trim();
-    const mensaje = document.getElementById("contactoMensaje").value.trim();
+    const nombreEl = document.getElementById("nombre") || document.getElementById("contactoNombre");
+    const correoEl = document.getElementById("correo") || document.getElementById("contactoEmail");
+    const asuntoEl = document.getElementById("asunto") || document.getElementById("contactoAsunto");
+    const mensajeEl = document.getElementById("mensaje") || document.getElementById("contactoMensaje");
+
+    if (!nombreEl || !correoEl || !asuntoEl || !mensajeEl) {
+      console.error("Faltan campos del formulario de contacto en el DOM.");
+      return;
+    }
+
+    const nombre = nombreEl.value.trim();
+    const correo = correoEl.value.trim();
+    const asunto = asuntoEl.value.trim();
+    const mensaje = mensajeEl.value.trim();
     const botonSubmit = formContacto.querySelector("button[type='submit']");
 
     try {
@@ -256,7 +266,7 @@ if (formContacto) {
       const respuesta = await fetch(`${API_URL}/contacto`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nombre, email, asunto, mensaje }),
+        body: JSON.stringify({ nombre, correo, email: correo, asunto, mensaje }),
       });
 
       const datos = await respuesta.json();
@@ -274,7 +284,7 @@ if (formContacto) {
     } finally {
       if (botonSubmit) {
         botonSubmit.disabled = false;
-        botonSubmit.textContent = "Enviar Mensaje";
+        botonSubmit.textContent = "Enviar solicitud";
       }
     }
   });
