@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Tienda — Gestión de Productos</title>
+  <title>Inventario y Productos — Mi Tienda</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
@@ -16,8 +16,11 @@
 <body>
   <header class="navbar">
     <div class="contenedor nav-contenido">
-      <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
-      <nav class="nav-links">
+      <a href="index.html" class="logo">
+        <span class="logo-marca">MT</span>
+        Mi<strong>Tienda</strong>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
         <a href="index.html">Inicio</a>
         <a href="productos.html" class="activo">Productos</a>
         <a href="reseñas.html">Reseñas</a>
@@ -28,8 +31,9 @@
 
   <main class="contenedor">
     <div class="encabezado-principal">
-      <h2>Gestión de Productos</h2>
-      <p>Panel de control conectado a MySQL y Express</p>
+      <span class="ruta-modulo">Módulo de Inventario</span>
+      <h1>Gestión de Productos</h1>
+      <p>Administración de catálogo, precios, existencias y recursos multimedia.</p>
     </div>
 
     <div class="panel-tienda">
@@ -41,30 +45,32 @@
           <input type="hidden" id="imagenUrlActual" value="" />
 
           <div class="campo">
-            <label for="nombre">Nombre del producto:</label>
-            <input type="text" id="nombre" placeholder="Ej: Camiseta básica" required />
+            <label for="nombre">Nombre del producto</label>
+            <input type="text" id="nombre" placeholder="Ej: Camiseta básica corporativa" required />
+          </div>
+
+          <div class="fila-contacto">
+            <div class="campo">
+              <label for="precio">Precio unitario ($)</label>
+              <input type="number" id="precio" step="0.01" placeholder="Ej: 25000" required />
+            </div>
+
+            <div class="campo">
+              <label for="stock">Stock (unidades)</label>
+              <input type="number" id="stock" placeholder="Ej: 10" required />
+            </div>
           </div>
 
           <div class="campo">
-            <label for="precio">Precio ($):</label>
-            <input type="number" id="precio" step="0.01" placeholder="Ej: 25000" required />
-          </div>
+            <label for="imagenArchivo">Fotografía del producto</label>
+            <div class="campo-archivo-box">
+              <input type="file" id="imagenArchivo" accept="image/*" class="input-archivo" />
+              <small class="ayuda-campo">Formatos recomendados: JPG, PNG o WEBP.</small>
+            </div>
 
-          <div class="campo">
-            <label for="stock">Stock (cantidad):</label>
-            <input type="number" id="stock" placeholder="Ej: 10" required />
-          </div>
-
-          <div class="campo">
-            <label for="imagenArchivo">Imagen del producto:</label>
-            <input type="file" id="imagenArchivo" accept="image/*" class="input-archivo"/>
-            <small class="ayuda-campo">Puedes elegir una imagen de tu galeria</small>
-          
-
-            <!-- Contenedor de vista previa de la imagen seleccionada o actual-->
             <div id="contenedorVistaPrevia" class="vista-previa-contenedor" style="display: none;">
               <img id="vistaPreviaImagen" src="" alt="Vista previa del producto" />
-              <span id="textoVistaPrevia">Imagen Seleccionada</span>
+              <span id="textoVistaPrevia">Imagen seleccionada</span>
             </div>
           </div>
 
@@ -76,16 +82,16 @@
       </section>
 
       <section class="tarjeta" id="productos">
-        <h2>Lista de Productos</h2>
-        <div id="listaProductos" class="lista-productos">
-        </div>
+        <h2>Catálogo Registrado</h2>
+        <div id="listaProductos" class="lista-productos"></div>
       </section>
     </div>
   </main>
 
   <footer class="footer">
     <div class="contenedor footer-contenido">
-      <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
+      <p>&copy; 2026 Mi Tienda. Todos los derechos reservados.</p>
+      <p>Plataforma Web · Node.js, Express y MySQL</p>
     </div>
   </footer>
 
